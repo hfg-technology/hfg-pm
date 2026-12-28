@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HFG Technology – بوابة QR لصيانة المعدات (عرض تفاعلي)</title>
+  <style>
+    :root {
+      --primary: #174378;
+      --primary-dark: #0f2d52;
+      --accent: #e86a17;
+      --accent-soft: #fff4ec;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #dce4ee;
+      --text: #1e293b;
+      --muted: #64748b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    /* App Shell */
+    .app-bar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 45, 82, 0.2);
+    }
+    .app-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .wordmark {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .wordmark .tech { color: var(--accent); }
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: -2px;
+    }
+    .demo-badge {
+      background: rgba(232, 106, 23, 0.22);
+      border: 1px solid rgba(232, 106, 23, 0.6);
+      color: #ffd8bd;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Nav tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 45, 82, 0.05);
+    }
+
+    .hero-demo {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%);
+      border-right: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hero-demo h2 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .hero-demo p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: #e9eff7;
+      color: var(--primary);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12px; }
+
+    /* Filters */
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input, .filter-select, .form-input, .form-select, .form-textarea {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .search-input { flex: 1; min-width: 180px; }
+    .filter-select { min-width: 120px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-box.accent { border-top-color: var(--accent); }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .kpi-box.accent .kpi-val { color: var(--accent); }
+    .kpi-lbl { font-size: 11px; color: var(--muted); }
+
+    /* Asset list */
+    .asset-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .asset-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .asset-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(23, 67, 120, 0.08);
+    }
+    .asset-left { flex: 1; }
+    .asset-code {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+      direction: ltr;
+      display: inline-block;
+    }
+    .asset-title { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .asset-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .tier-A { background: var(--bad-bg); color: var(--bad); }
+    .tier-B { background: var(--warn-bg); color: var(--warn); }
+    .tier-C { background: var(--info-bg); color: var(--info); }
+    .day-tag { background: #e9eff7; color: var(--primary); }
+    .status-ok { background: var(--ok-bg); color: var(--ok); }
+    .status-watch { background: var(--warn-bg); color: var(--warn); }
+    .status-fault { background: var(--bad-bg); color: var(--bad); }
+
+    /* Detail Machine Page */
+    .back-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .machine-header {
+      background: linear-gradient(135deg, #174378 0%, #1c5394 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .machine-header .code-tag {
+      font-family: monospace;
+      font-size: 12px;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 8px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .machine-header h1 {
+      font-size: 20px;
+      margin: 8px 0 6px;
+    }
+    .machine-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .info-pill {
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .info-pill span { display: block; color: #cbd5e1; font-size: 11px; }
+    .info-pill strong { color: #fff; font-size: 13px; }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f6;
+      gap: 10px;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Timeline */
+    .log-item {
+      border-right: 3px solid var(--primary);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .log-item.mech { border-right-color: var(--accent); background: var(--accent-soft); }
+    .log-item.em { border-right-color: var(--bad); background: #fef2f2; }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .log-body { font-size: 13px; color: var(--text); font-weight: 500; }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .form-textarea { width: 100%; min-height: 70px; resize: vertical; }
+
+    /* Guide Steps */
+    .step-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .step-card:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .step-card h4 { font-size: 14px; color: var(--primary); margin-bottom: 3px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f2d52;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      z-index: 100;
+      display: none;
+    }
+    .hidden { display: none !important; }
+    code.url-box {
+      display: block;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      margin-top: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-bar">
+    <div class="app-bar-inner">
+      <div class="brand" onclick="showTab('list')">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-label="HFG Logo">
+          <polygon points="32,4 58,24 32,60 6,24" fill="#245a9e" stroke="#e2e8f0" stroke-width="2.5"/>
+          <polyline points="6,24 58,24" stroke="#e86a17" stroke-width="3.5"/>
+        </svg>
+        <div>
+          <div class="wordmark">HFG <span class="tech">TECHNOLOGY</span></div>
+          <div class="brand-sub">نظام بطاقات QR والصيانة الوقائية</div>
+        </div>
+      </div>
+      <div class="demo-badge">نموذج عرض حي</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Top Navigation -->
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" id="tab-list" onclick="showTab('list')">المعدات الـ 34</button>
+      <button class="tab-btn" id="tab-guide" onclick="showTab('guide')">إزاي تربطه بالاستيكر؟</button>
+    </div>
+
+    <!-- VIEW 1: Asset Directory -->
+    <section id="view-list">
+      <div class="card hero-demo">
+        <div>
+          <h2>جرّب ما يراه صاحب المصنع عند مسح الـ QR</h2>
+          <p>اضغط على زر المعاينة لفتح صفحة الشيلر الرئيسي الكبير فورًا كأنك عملت Scan بالموبايل.</p>
+        </div>
+        <button class="btn btn-accent" onclick="openMachine('CH-MAIN-01')">فتح عينة الشيلر الرئيسي</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-val">34</div><div class="kpi-lbl">إجمالي المعدات</div></div>
+        <div class="kpi-box accent"><div class="kpi-val">2</div><div class="kpi-lbl">فئة A (حرجة)</div></div>
+        <div class="kpi-box"><div class="kpi-val">4</div><div class="kpi-lbl">أيام فحص / أسبوع</div></div>
+        <div class="kpi-box"><div class="kpi-val" id="kpi-inspected">0</div><div class="kpi-lbl">تم فحصها اليوم</div></div>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="search-input" class="search-input" placeholder="ابحث باسم المكنة أو الكود (مثلاً: INJ-05)" oninput="renderList()">
+        <select id="day-filter" class="filter-select" onchange="renderList()">
+          <option value="all">كل الأيام</option>
+          <option value="السبت">السبت (7)</option>
+          <option value="الأحد">الأحد (9)</option>
+          <option value="الثلاثاء">الثلاثاء (9)</option>
+          <option value="الأربعاء">الأربعاء (9)</option>
+        </select>
+        <select id="tier-filter" class="filter-select" onchange="renderList()">
+          <option value="all">كل الفئات</option>
+          <option value="A">فئة A (حرج)</option>
+          <option value="B">فئة B (مرافق)</option>
+          <option value="C">فئة C (إنتاج)</option>
+        </select>
+      </div>
+
+      <div class="asset-list" id="asset-list"></div>
+    </section>
+
+    <!-- VIEW 2: Single Machine QR Card -->
+    <section id="view-detail" class="hidden"></section>
+
+    <!-- VIEW 3: Real-world Connection Guide -->
+    <section id="view-guide" class="hidden">
+      <div class="card">
+        <h2 style="color: var(--primary); font-size: 16px; margin-bottom: 6px;">إزاي تخلي مسح الاستيكر يفتح صفحة كل مكنة على موبايل العميل؟ (بصفر تكلفة)</h2>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">نفس الملف اللي إنت فاتحه دلوقتي يدعم فتح أي مكنة تلقائيًا من رابطها عن طريق الكود (`?id=...`).</p>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div>
+            <h4>ارفع الصفحة مجانًا على استضافة ثابتة</h4>
+            <p>ارفع ملف الموقع على <strong>GitHub Pages</strong> أو <strong>Netlify Drop</strong> (مجاني 100% من غير سيرفر أو اشتراك شهري) هيديك رابط ثابت للمصنع.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <h4>استخدم رابط خاص بكل مكنة في كود الـ QR</h4>
+            <p>لما تولّد الـ QR لكل مكنة، حط الرابط مضافًا إليه كود المكنة في الجدول؛ مثلًا للشيلر الرئيسي:</p>
+            <code class="url-box">https://your-site.netlify.app/?id=CH-MAIN-01</code>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <h4>الربط بقاعدة بيانات حقيقية (المرحلة الثانية)</h4>
+            <p>في العرض المبدئي (أول 3 شهور) يمكنك عرض الصفحة كـ Demo وسحب البيانات من <strong>Google Sheets</strong> عند التجديد بعقد دائم بحيث يظهر كل سجل جديد عند صاحب المصنع في نفس اللحظة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ASSETS = [
+      { id: "CH-MAIN-01", name: "الشيلر الرئيسي الكبير", type: "شيلر رئيسي", tier: "A", day: "السبت", note: "أولوية قصوى — توقفه يوقف المصنع بالكامل" },
+      { id: "ELV-WH-01", name: "أسانسير خدمة المخازن", type: "أسانسير مخازن", tier: "A", day: "السبت", note: "أولوية قصوى — توقفه يوقف التحميل" },
+      { id: "CH-30HP-01", name: "شيلر فرعي (30 حصان) - 1", type: "شيلرات فرعية", tier: "B", day: "السبت" },
+      { id: "CH-30HP-02", name: "شيلر فرعي (30 حصان) - 2", type: "شيلرات فرعية", tier: "B", day: "السبت" },
+      { id: "INJ-01", name: "ماكينة حقن بلاستيك - 01", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "INJ-02", name: "ماكينة حقن بلاستيك - 02", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "INJ-03", name: "ماكينة حقن بلاستيك - 03", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "CMP-01", name: "كمبروسر هواء - 01", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "CMP-02", name: "كمبروسر هواء - 02", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "CMP-03", name: "كمبروسر هواء - 03", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "INJ-04", name: "ماكينة حقن بلاستيك - 04", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-05", name: "ماكينة حقن بلاستيك - 05", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-06", name: "ماكينة حقن بلاستيك - 06", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-07", name: "ماكينة حقن بلاستيك - 07", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-08", name: "ماكينة حقن بلاستيك - 08", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-09", name: "ماكينة حقن بلاستيك - 09", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-10", name: "ماكينة حقن بلاستيك - 10", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-11", name: "ماكينة حقن بلاستيك - 11", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-12", name: "ماكينة حقن بلاستيك - 12", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-13", name: "ماكينة حقن بلاستيك - 13", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-14", name: "ماكينة حقن بلاستيك - 14", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-15", name: "ماكينة حقن بلاستيك - 15", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-16", name: "ماكينة حقن بلاستيك - 16", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-17", name: "ماكينة حقن بلاستيك - 17", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "THM-01", name: "ماكينة تشكيل حراري - 01", type: "تشكيل حراري", tier: "C", day: "الثلاثاء" },
+      { id: "THM-02", name: "ماكينة تشكيل حراري - 02", type: "تشكيل حراري", tier: "C", day: "الأربعاء" },
+      { id: "THM-03", name: "ماكينة تشكيل حراري - 03", type: "تشكيل حراري", tier: "C", day: "الأربعاء" },
+      { id: "PKG-01", name: "ماكينة تغليف - 01", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-02", name: "ماكينة تغليف - 02", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-03", name: "ماكينة تغليف - 03", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-04", name: "ماكينة تغليف - 04", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PRT-01", name: "ماكينة طباعة منتجات - 01", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" },
+      { id: "PRT-02", name: "ماكينة طباعة منتجات - 02", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" },
+      { id: "PRT-03", name: "ماكينة طباعة منتجات - 03", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" }
+    ];
+
+    const CHECK_ITEMS = [
+      { key: "tight", label: "تربيط التوصيلات الكهربائية والروزتات والكونتاكتورات" },
+      { key: "panel", label: "فحص لوحة التحكم والحمايات (أوفرلود / سقوط فازة)" },
+      { key: "amp", label: "قياس الأمبير والجهد ومطابقته بالقيم الاسمية" },
+      { key: "clean", label: "النظافة الفنية ورصد أي آثار سخونة أو غبار" }
+    ];
+
+    const STORE_KEY = "hfg_pm_demo_state_v1";
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        records: {
+          "CH-MAIN-01": {
+            status: "سليم 100%",
+            lastDate: "عينة تجريبية",
+            checks: { tight: true, panel: true, amp: true, clean: true },
+            logs: [
+              { date: "نموذج توضيحي", type: "pm", text: "تم تربيط الكونتاكتورات والقواطع الرئيسية ومراجعة أمبير الكمبروسر والطلمبات — القراءات مستقرة." },
+              { date: "نموذج توضيحي", type: "mech", text: "توصية ميكانيكية: فحص صوت رولمان بلي طلمبة التبريد وإبلاغ قسم الميكانيكا." }
+            ]
+          }
+        }
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getRec(id) {
+      if (!state.records[id]) {
+        state.records[id] = { status: "سليم 100%", lastDate: "لم يُسجَّل بعد", checks: {}, logs: [] };
+      }
+      return state.records[id];
+    }
+
+    function statusClass(st) {
+      if (st === "سليم 100%") return "status-ok";
+      if (st === "تحت المراقبة") return "status-watch";
+      return "status-fault";
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function showTab(tab) {
+      document.getElementById("view-list").classList.toggle("hidden", tab !== "list");
+      document.getElementById("view-detail").classList.toggle("hidden", tab !== "detail");
+      document.getElementById("view-guide").classList.toggle("hidden", tab !== "guide");
+      document.getElementById("tab-list").classList.toggle("active", tab === "list");
+      document.getElementById("tab-guide").classList.toggle("active", tab === "guide");
+      if (tab === "list") renderList();
+    }
+
+    function renderList() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const day = document.getElementById("day-filter").value;
+      const tier = document.getElementById("tier-filter").value;
+
+      const inspectedCount = Object.values(state.records).filter(r => {
+        return r.checks && Object.values(r.checks).filter(Boolean).length === 4;
+      }).length;
+      document.getElementById("kpi-inspected").textContent = inspectedCount;
+
+      const filtered = ASSETS.filter(a => {
+        const matchQ = !q || a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.type.toLowerCase().includes(q);
+        const matchDay = day === "all" || a.day === day;
+        const matchTier = tier === "all" || a.tier === tier;
+        return matchQ && matchDay && matchTier;
+      });
+
+      const listEl = document.getElementById("asset-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">لا توجد معدات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const rec = getRec(a.id);
+        return `
+          <div class="asset-item" onclick="openMachine('${a.id}')">
+            <div class="asset-left">
+              <div class="asset-code">${a.id}</div>
+              <div class="asset-title">${a.name}</div>
+              <div class="asset-meta">
+                <span class="badge tier-${a.tier}">فئة ${a.tier}</span>
+                <span class="badge day-tag">فحص: ${a.day}</span>
+                <span class="badge ${statusClass(rec.status)}">${rec.status}</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button">فتح البطاقة</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openMachine(id) {
+      const a = ASSETS.find(x => x.id === id);
+      if (!a) return;
+      const rec = getRec(id);
+      const fullCode = `HFG-EL-${a.tier}-${a.id}`;
+      const tierText = a.tier === "A" ? "A – حرج" : a.tier === "B" ? "B – مرافق" : "C – إنتاج";
+
+      const logsHtml = rec.logs.length
+        ? rec.logs.map(l => `
+            <div class="log-item ${l.type === 'mech' ? 'mech' : l.type === 'em' ? 'em' : ''}">
+              <div class="log-head">
+                <strong>${l.type === 'mech' ? 'توصية ميكانيكية' : l.type === 'em' ? 'بلاغ طوارئ' : 'صيانة وقائية (PM)'}</strong>
+                <span>${l.date}</span>
+              </div>
+              <div class="log-body">${l.text}</div>
+            </div>
+          `).join("")
+        : `<p style="font-size:13px;color:var(--muted);">لا توجد ملاحظات مسجّلة بعد لهذه المعدة. أضف أول فحص أو ملاحظة من النموذج أعلاه.</p>`;
+
+      document.getElementById("view-detail").innerHTML = `
+        <div class="back-row">
+          <button class="btn btn-ghost btn-sm" onclick="showTab('list')">← رجوع لقائمة المعدات</button>
+          <span style="font-size:12px;color:var(--muted);">محاكاة صفحة QR المباشرة</span>
+        </div>
+
+        <div class="machine-header">
+          <span class="code-tag">${fullCode}</span>
+          <h1>${a.name}</h1>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge tier-${a.tier}">${tierText}</span>
+            <span class="badge ${statusClass(rec.status)}">${rec.status}</span>
+          </div>
+          <div class="machine-info-grid">
+            <div class="info-pill"><span>يوم الصيانة المجدول</span><strong>${a.day}</strong></div>
+            <div class="info-pill"><span>نطاق العمل</span><strong>كهرباء وتحكم وتربيط</strong></div>
+            <div class="info-pill"><span>آخر تحديث</span><strong>${rec.lastDate}</strong></div>
+            <div class="info-pill"><span>نوع المعدة</span><strong>${a.type}</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;color:var(--primary);margin-bottom:8px;">قائمة الفحص الوقائي اليوم (PM Checklist)</h3>
+          ${CHECK_ITEMS.map(item => `
+            <div class="check-row">
+              <label class="check-label">
+                <input type="checkbox" ${rec.checks && rec.checks[item.key] ? "checked" : ""} onchange="toggleCheck('${a.id}','${item.key}',this.checked)">
+                <span>${item.label}</span>
+              </label>
+            </div>
+          `).join("")}
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;">
+            <select id="status-select" class="form-select" style="flex:1;" onchange="updateStatus('${a.id}',this.value)">
+              <option value="سليم 100%" ${rec.status === "سليم 100%" ? "selected" : ""}>سليم 100%</option>
+              <option value="تحت المراقبة" ${rec.status === "تحت المراقبة" ? "selected" : ""}>تحت المراقبة</option>
+              <option value="عطل كهربائي" ${rec.status === "عطل كهربائي" ? "selected" : ""}>عطل كهربائي</option>
+            </select>
+            <button class="btn btn-primary" onclick="saveInspection('${a.id}')">حفظ الفحص وإضافة للسجل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;color:var(--primary);margin-bottom:6px;">تسجيل ملاحظة / توصية ميكانيكية / طوارئ</h3>
+          <div class="form-grid">
+            <select id="log-type" class="form-select">
+              <option value="pm">ملاحظة صيانة كهربائية (PM)</option>
+              <option value="mech">توصية ميكانيكية (Mechanical Recommendation)</option>
+              <option value="em">بلاغ عطل طارئ</option>
+            </select>
+            <textarea id="log-text" class="form-textarea" placeholder="اكتب وصف الفحص أو التوصية هنا..."></textarea>
+            <button class="btn btn-accent" onclick="addLog('${a.id}')">إضافة للسجل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;color:var(--primary);margin-bottom:10px;">سجل الصيانات والملاحظات (${rec.logs.length})</h3>
+          ${logsHtml}
+        </div>
+      `;
+
+      showTab("detail");
+    }
+
+    function toggleCheck(id, key, val) {
+      const rec = getRec(id);
+      if (!rec.checks) rec.checks = {};
+      rec.checks[key] = val;
+      saveState();
+    }
+
+    function updateStatus(id, val) {
+      const rec = getRec(id);
+      rec.status = val;
+      saveState();
+    }
+
+    function todayLabel() {
+      return new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function saveInspection(id) {
+      const rec = getRec(id);
+      const doneCount = CHECK_ITEMS.filter(c => rec.checks && rec.checks[c.key]).length;
+      rec.lastDate = todayLabel();
+      rec.logs.unshift({
+        date: todayLabel(),
+        type: "pm",
+        text: `تم تسجيل زيارة صيانة وقائية — إنجاز (${doneCount}/4 بنود)، الحالة: ${rec.status}.`
+      });
+      saveState();
+      toast("تم حفظ الفحص وتحديث سجل المعدة");
+      openMachine(id);
+    }
+
+    function addLog(id) {
+      const txtEl = document.getElementById("log-text");
+      const text = (txtEl.value || "").trim();
+      const type = document.getElementById("log-type").value;
+      if (!text) { toast("اكتب الملاحظة أولًا"); return; }
+      const rec = getRec(id);
+      rec.lastDate = todayLabel();
+      rec.logs.unshift({ date: todayLabel(), type, text });
+      saveState();
+      toast("تمت الإضافة إلى سجل المعدة");
+      openMachine(id);
+    }
+
+    // Check URL ?id= param so real QR stickers jump straight to the right machine
+    const params = new URLSearchParams(window.location.search);
+    const directId = params.get("id");
+    if (directId && ASSETS.some(a => a.id.toUpperCase() === directId.toUpperCase())) {
+      openMachine(ASSETS.find(a => a.id.toUpperCase() === directId.toUpperCase()).id);
+    } else {
+      renderList();
+    }
+  </script>
+</body>
+</html>
