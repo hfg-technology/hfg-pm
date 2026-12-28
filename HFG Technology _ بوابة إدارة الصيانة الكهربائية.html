@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HFG Technology | بوابة إدارة الصيانة الكهربائية</title>
+  <style>
+    :root {
+      --primary: #174378;
+      --primary-dark: #0c2647;
+      --primary-soft: #eaf1f9;
+      --accent: #e86a17;
+      --accent-soft: #fff4ec;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #dce5ef;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --info: #0369a1;
+      --info-bg: #e0f2fe;
+      --wa: #16a34a;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .app-bar {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(12, 38, 71, 0.22);
+    }
+    .app-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .wordmark {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.6px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      line-height: 1.1;
+    }
+    .wordmark .tech { color: var(--accent); }
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .header-meta {
+      text-align: left;
+      font-size: 11px;
+      color: #dbeafe;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(12, 38, 71, 0.04);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(12,38,71,0.04);
+    }
+    .kpi-box.accent { border-top-color: var(--accent); }
+    .kpi-box.ok { border-top-color: var(--ok); }
+    .kpi-box.warn { border-top-color: var(--warn); }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .kpi-box.accent .kpi-val { color: var(--accent); }
+    .kpi-box.ok .kpi-val { color: var(--ok); }
+    .kpi-box.warn .kpi-val { color: var(--warn); }
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+    /* Filters */
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .search-input, .filter-select, .form-input, .form-select, .form-textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    .search-input:focus, .filter-select:focus, .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .search-input { flex: 1; min-width: 190px; }
+    .filter-select { min-width: 125px; }
+
+    /* Asset Cards */
+    .asset-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .asset-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .asset-item.tier-border-A { border-right-color: var(--bad); }
+    .asset-item.tier-border-B { border-right-color: var(--accent); }
+    .asset-item.tier-border-C { border-right-color: var(--primary); }
+    .asset-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(23, 67, 120, 0.09);
+      transform: translateY(-1px);
+    }
+    .asset-left { flex: 1; }
+    .asset-code {
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .asset-title { font-size: 14.5px; font-weight: 700; margin: 5px 0 4px; color: var(--text); }
+    .asset-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .tier-A { background: var(--bad-bg); color: var(--bad); }
+    .tier-B { background: var(--warn-bg); color: var(--warn); }
+    .tier-C { background: var(--info-bg); color: var(--info); }
+    .day-tag { background: #eef2f6; color: var(--primary); }
+    .status-ok { background: var(--ok-bg); color: var(--ok); }
+    .status-watch { background: var(--warn-bg); color: var(--warn); }
+    .status-fault { background: var(--bad-bg); color: var(--bad); }
+    .status-parts { background: #f3e8ff; color: #6b21a8; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-ghost { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; }
+
+    /* Machine Detail Header */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .machine-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1d5596 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 6px 18px rgba(12, 38, 71, 0.16);
+    }
+    .code-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 9px;
+      border-radius: 5px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .machine-hero h1 { font-size: 21px; margin: 8px 0 6px; line-height: 1.3; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (min-width: 600px) {
+      .info-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .info-cell {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .info-cell span { display: block; font-size: 11px; color: #cbd5e1; }
+    .info-cell strong { font-size: 12.5px; color: #fff; }
+
+    /* Sub Tabs for PM Schedules */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #eef2f6;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      padding: 9px 6px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(12, 38, 71, 0.08);
+    }
+
+    .schedule-summary {
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .schedule-summary strong { color: var(--primary); }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f6;
+      gap: 10px;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+    .check-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Report Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .form-textarea { width: 100%; min-height: 78px; resize: vertical; }
+
+    /* Report History Cards */
+    .report-card {
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .report-card.type-em { border-right-color: var(--bad); background: #fef2f2; }
+    .report-card.type-mech { border-right-color: var(--accent); background: var(--accent-soft); }
+    .report-card.type-monthly { border-right-color: #0284c7; background: #f0f9ff; }
+    .report-card.type-semi { border-right-color: #6b21a8; background: #faf5ff; }
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .report-type { font-size: 12.5px; font-weight: 800; color: var(--primary); }
+    .report-date { font-size: 11.5px; color: var(--muted); }
+    .report-body { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+    .report-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22);
+      z-index: 100;
+      display: none;
+    }
+    .hidden { display: none !important; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, .machine-hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-bar no-print">
+    <div class="app-bar-inner">
+      <div class="brand" onclick="showDirectory()">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="HFG 3D Diamond Logo" style="filter: drop-shadow(0 3px 6px rgba(0,0,0,0.38)); flex-shrink:0;">
+          <defs>
+            <linearGradient id="hfgTopL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="hfgTopM" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#93c5fd"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="hfgTopR" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#1e40af"/>
+            </linearGradient>
+            <linearGradient id="hfgBotL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#0c2647"/>
+            </linearGradient>
+            <linearGradient id="hfgBotM" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#091a32"/>
+            </linearGradient>
+            <linearGradient id="hfgBotR" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#051124"/>
+            </linearGradient>
+            <linearGradient id="hfgRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="50%" stop-color="#e86a17"/>
+              <stop offset="100%" stop-color="#ffedd5"/>
+            </linearGradient>
+          </defs>
+          <!-- Crown (Top 3D facets) -->
+          <polygon points="18,9 32,9 21,23 5,23" fill="url(#hfgTopL)"/>
+          <polygon points="18,9 46,9 43,23 21,23" fill="url(#hfgTopM)"/>
+          <polygon points="46,9 59,23 43,23" fill="url(#hfgTopR)"/>
+          <!-- Pavilion (Bottom 3D facets) -->
+          <polygon points="5,23 21,23 32,57" fill="url(#hfgBotL)"/>
+          <polygon points="21,23 43,23 32,57" fill="url(#hfgBotM)"/>
+          <polygon points="43,23 59,23 32,57" fill="url(#hfgBotR)"/>
+          <!-- Specular inner ridge highlights -->
+          <polyline points="18,9 21,23 32,57 43,23 46,9" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" fill="none"/>
+          <line x1="18" y1="9" x2="46" y2="9" stroke="#f8fafc" stroke-width="1.3"/>
+          <!-- Outer beveled silver outline -->
+          <polygon points="18,9 46,9 59,23 32,57 5,23" stroke="rgba(226,232,240,0.75)" stroke-width="1.1" fill="none"/>
+          <!-- HFG Orange metallic belt -->
+          <line x1="5" y1="23" x2="59" y2="23" stroke="url(#hfgRim)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Crisp top-left gleam -->
+          <circle cx="24" cy="14" r="1.4" fill="#ffffff" opacity="0.95"/>
+        </svg>
+        <div>
+          <div class="wordmark">HFG <span class="tech">TECHNOLOGY</span></div>
+          <div class="brand-sub">إدارة الصيانة الوقائية وأصول المصنع</div>
+        </div>
+      </div>
+      <div class="header-meta">34 معدة رئيسية</div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- DIRECTORY VIEW -->
+    <section id="view-list">
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-val">34</div><div class="kpi-lbl">إجمالي المعدات</div></div>
+        <div class="kpi-box accent"><div class="kpi-val">2</div><div class="kpi-lbl">فئة A (حرجة)</div></div>
+        <div class="kpi-box ok"><div class="kpi-val" id="kpi-ok">34</div><div class="kpi-lbl">سليم وجاهز</div></div>
+        <div class="kpi-box warn"><div class="kpi-val" id="kpi-reports">0</div><div class="kpi-lbl">تقارير مسجّلة</div></div>
+      </div>
+
+      <div class="card">
+        <div class="controls">
+          <input type="text" id="search-input" class="search-input" placeholder="ابحث باسم المكنة أو الكود (مثال: CH-MAIN-01 أو INJ-05)" oninput="renderList()">
+          <select id="day-filter" class="filter-select" onchange="renderList()">
+            <option value="all">كل الأيام</option>
+            <option value="السبت">السبت (7)</option>
+            <option value="الأحد">الأحد (9)</option>
+            <option value="الثلاثاء">الثلاثاء (9)</option>
+            <option value="الأربعاء">الأربعاء (9)</option>
+          </select>
+          <select id="tier-filter" class="filter-select" onchange="renderList()">
+            <option value="all">كل الفئات</option>
+            <option value="A">فئة A (حرج)</option>
+            <option value="B">فئة B (مرافق)</option>
+            <option value="C">فئة C (إنتاج)</option>
+          </select>
+        </div>
+        <div class="asset-list" id="asset-list"></div>
+      </div>
+    </section>
+
+    <!-- MACHINE DETAIL VIEW -->
+    <section id="view-detail" class="hidden"></section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ASSETS = [
+      { id: "CH-MAIN-01", name: "الشيلر الرئيسي الكبير", type: "شيلر رئيسي", tier: "A", day: "السبت", note: "أولوية قصوى — توقفه يوقف المصنع بالكامل" },
+      { id: "ELV-WH-01", name: "أسانسير خدمة المخازن", type: "أسانسير مخازن", tier: "A", day: "السبت", note: "أولوية قصوى — توقفه يوقف التحميل" },
+      { id: "CH-30HP-01", name: "شيلر فرعي (30 حصان) - 1", type: "شيلرات فرعية", tier: "B", day: "السبت" },
+      { id: "CH-30HP-02", name: "شيلر فرعي (30 حصان) - 2", type: "شيلرات فرعية", tier: "B", day: "السبت" },
+      { id: "INJ-01", name: "ماكينة حقن بلاستيك - 01", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "INJ-02", name: "ماكينة حقن بلاستيك - 02", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "INJ-03", name: "ماكينة حقن بلاستيك - 03", type: "ماكينات حقن", tier: "C", day: "السبت" },
+      { id: "CMP-01", name: "كمبروسر هواء - 01", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "CMP-02", name: "كمبروسر هواء - 02", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "CMP-03", name: "كمبروسر هواء - 03", type: "كمبروسر هواء", tier: "B", day: "الأحد" },
+      { id: "INJ-04", name: "ماكينة حقن بلاستيك - 04", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-05", name: "ماكينة حقن بلاستيك - 05", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-06", name: "ماكينة حقن بلاستيك - 06", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-07", name: "ماكينة حقن بلاستيك - 07", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-08", name: "ماكينة حقن بلاستيك - 08", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-09", name: "ماكينة حقن بلاستيك - 09", type: "ماكينات حقن", tier: "C", day: "الأحد" },
+      { id: "INJ-10", name: "ماكينة حقن بلاستيك - 10", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-11", name: "ماكينة حقن بلاستيك - 11", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-12", name: "ماكينة حقن بلاستيك - 12", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-13", name: "ماكينة حقن بلاستيك - 13", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-14", name: "ماكينة حقن بلاستيك - 14", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-15", name: "ماكينة حقن بلاستيك - 15", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-16", name: "ماكينة حقن بلاستيك - 16", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "INJ-17", name: "ماكينة حقن بلاستيك - 17", type: "ماكينات حقن", tier: "C", day: "الثلاثاء" },
+      { id: "THM-01", name: "ماكينة تشكيل حراري - 01", type: "تشكيل حراري", tier: "C", day: "الثلاثاء" },
+      { id: "THM-02", name: "ماكينة تشكيل حراري - 02", type: "تشكيل حراري", tier: "C", day: "الأربعاء" },
+      { id: "THM-03", name: "ماكينة تشكيل حراري - 03", type: "تشكيل حراري", tier: "C", day: "الأربعاء" },
+      { id: "PKG-01", name: "ماكينة تغليف - 01", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-02", name: "ماكينة تغليف - 02", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-03", name: "ماكينة تغليف - 03", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PKG-04", name: "ماكينة تغليف - 04", type: "ماكينات تغليف", tier: "C", day: "الأربعاء" },
+      { id: "PRT-01", name: "ماكينة طباعة منتجات - 01", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" },
+      { id: "PRT-02", name: "ماكينة طباعة منتجات - 02", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" },
+      { id: "PRT-03", name: "ماكينة طباعة منتجات - 03", type: "ماكينات طباعة", tier: "C", day: "الأربعاء" }
+    ];
+
+    const SCHEDULES = {
+      weekly: {
+        title: "صيانة وقائية أسبوعية",
+        cycle: "كل أسبوع",
+        items: [
+          { key: "w_tight", label: "تربيط التوصيلات الكهربائية والروزتات والكونتاكتورات" },
+          { key: "w_panel", label: "فحص لوحة التحكم والحمايات (أوفرلود / سقوط فازة)" },
+          { key: "w_amp", label: "قياس الأمبير والجهد ومطابقته بالقيم الاسمية" },
+          { key: "w_clean", label: "النظافة الفنية ورصد أي آثار سخونة أو غبار" }
+        ]
+      },
+      monthly: {
+        title: "صيانة كهربائية شهرية",
+        cycle: "مرة شهريًا (أول أسبوع من كل شهر)",
+        items: [
+          { key: "m_heat", label: "فحص حرارة الكابلات والقواطع الرئيسية (كشف Hotspots)" },
+          { key: "m_balance", label: "اختبار توازن الفازات واستقرار جهد التغذية" },
+          { key: "m_sensors", label: "مراجعة ومعايرة الحساسات والترموستات وأجهزة الأوفرلود" },
+          { key: "m_contacts", label: "فحص تآكل نقط تلامس الكونتاكتورات والريليهات" }
+        ]
+      },
+      semi: {
+        title: "صيانة نصف سنوية شاملة",
+        cycle: "كل 6 أشهر (يناير / يوليو)",
+        items: [
+          { key: "s_megger", label: "قياس مقاومة العزل (Megger Test) للمحركات والكابلات" },
+          { key: "s_torque", label: "إعادة تربيط شاملة للوحات الرئيسية والبارات والقواطع" },
+          { key: "s_earth", label: "فحص واختبار منظومة التأريض وسلامة الحماية العامة" },
+          { key: "s_eval", label: "تقييم العمر الافتراضي للمكونات الكهربائية وتحديد قطع الغيار" }
+        ]
+      }
+    };
+
+    const STORE_KEY = "hfg_pm_portal_v2";
+    let currentAssetId = null;
+    let activePlanTab = "weekly";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { records: {} };
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getRec(id) {
+      if (!state.records[id]) {
+        state.records[id] = {
+          status: "سليم 100%",
+          lastDate: "—",
+          checks: { weekly: {}, monthly: {}, semi: {} },
+          reports: []
+        };
+      }
+      if (!state.records[id].checks) state.records[id].checks = { weekly: {}, monthly: {}, semi: {} };
+      if (!state.records[id].reports) state.records[id].reports = [];
+      return state.records[id];
+    }
+
+    function statusClass(st) {
+      if (st === "سليم 100%") return "status-ok";
+      if (st === "تحت المراقبة") return "status-watch";
+      if (st === "مطلوب قطعة غيار") return "status-parts";
+      return "status-fault";
+    }
+
+    function reportTypeMeta(t) {
+      const map = {
+        weekly: { label: "صيانة وقائية أسبوعية", cls: "" },
+        monthly: { label: "صيانة شهرية", cls: "type-monthly" },
+        semi: { label: "صيانة نصف سنوية", cls: "type-semi" },
+        em: { label: "إصلاح عطل طارئ", cls: "type-em" },
+        mech: { label: "توصية ميكانيكية", cls: "type-mech" }
+      };
+      return map[t] || map.weekly;
+    }
+
+    function nextDateForDay(arDay) {
+      const dayMap = { "الأحد": 0, "الاثنين": 1, "الثلاثاء": 2, "الأربعاء": 3, "الخميس": 4, "الجمعة": 5, "السبت": 6 };
+      const target = dayMap[arDay];
+      if (target === undefined) return arDay;
+      const now = new Date();
+      let diff = (target - now.getDay() + 7) % 7;
+      const next = new Date(now);
+      next.setDate(now.getDate() + diff);
+      return next.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "short" });
+    }
+
+    function nextMonthlyDate() {
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      return next.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function nextSemiDate() {
+      const now = new Date();
+      const y = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1;
+      const m = now.getMonth() < 6 ? 6 : 0;
+      const next = new Date(y, m, 1);
+      return next.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function showDirectory() {
+      currentAssetId = null;
+      document.getElementById("view-detail").classList.add("hidden");
+      document.getElementById("view-list").classList.remove("hidden");
+      renderList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderList() {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const day = document.getElementById("day-filter").value;
+      const tier = document.getElementById("tier-filter").value;
+
+      let okCount = 0;
+      let totalReports = 0;
+      ASSETS.forEach(a => {
+        const rec = getRec(a.id);
+        if (rec.status === "سليم 100%") okCount++;
+        totalReports += rec.reports.length;
+      });
+      document.getElementById("kpi-ok").textContent = okCount;
+      document.getElementById("kpi-reports").textContent = totalReports;
+
+      const filtered = ASSETS.filter(a => {
+        const matchQ = !q || a.id.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.type.toLowerCase().includes(q);
+        const matchDay = day === "all" || a.day === day;
+        const matchTier = tier === "all" || a.tier === tier;
+        return matchQ && matchDay && matchTier;
+      });
+
+      const listEl = document.getElementById("asset-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:20px;">لا توجد معدات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(a => {
+        const rec = getRec(a.id);
+        return `
+          <div class="asset-item tier-border-${a.tier}" onclick="openMachine('${a.id}')">
+            <div class="asset-left">
+              <div class="asset-code">${a.id}</div>
+              <div class="asset-title">${a.name}</div>
+              <div class="asset-meta">
+                <span class="badge tier-${a.tier}">فئة ${a.tier}</span>
+                <span class="badge day-tag">فحص أسبوعي: ${a.day}</span>
+                <span class="badge ${statusClass(rec.status)}">${rec.status}</span>
+                ${rec.reports.length ? `<span class="badge" style="background:#f1f5f9;color:#475569;">${rec.reports.length} تقرير</span>` : ""}
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button">التفاصيل</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchPlanTab(tab) {
+      activePlanTab = tab;
+      renderDetail(currentAssetId);
+    }
+
+    function openMachine(id) {
+      currentAssetId = id;
+      activePlanTab = "weekly";
+      document.getElementById("view-list").classList.add("hidden");
+      document.getElementById("view-detail").classList.remove("hidden");
+      renderDetail(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildWhatsAppUrl(asset, rep) {
+      const meta = reportTypeMeta(rep.type);
+      const lines = [
+        `*تقرير صيانة – HFG Technology*`,
+        `المعدة: ${asset.name} (${asset.id})`,
+        `نوع التقرير: ${meta.label}`,
+        `التاريخ: ${rep.date}`,
+        `الحالة: ${rep.status}`,
+        rep.tech ? `المهندس/الفني: ${rep.tech}` : "",
+        rep.duration ? `المدة: ${rep.duration} دقيقة` : "",
+        `الأعمال المنفذة: ${rep.work}`,
+        rep.parts ? `قطع الغيار: ${rep.parts}` : "",
+        rep.mech ? `توصية ميكانيكية: ${rep.mech}` : ""
+      ].filter(Boolean).join("\n");
+      return `https://wa.me/?text=${encodeURIComponent(lines)}`;
+    }
+
+    function renderDetail(id) {
+      const a = ASSETS.find(x => x.id === id);
+      if (!a) return;
+      const rec = getRec(id);
+      const fullCode = `HFG-EL-${a.tier}-${a.id}`;
+      const tierText = a.tier === "A" ? "A – حرج" : a.tier === "B" ? "B – مرافق" : "C – إنتاج";
+
+      const plan = SCHEDULES[activePlanTab];
+      const nextDue = activePlanTab === "weekly"
+        ? nextDateForDay(a.day)
+        : activePlanTab === "monthly"
+          ? nextMonthlyDate()
+          : nextSemiDate();
+      const planChecks = (rec.checks && rec.checks[activePlanTab]) || {};
+
+      const reportsHtml = rec.reports.length
+        ? rec.reports.map((r, idx) => {
+            const meta = reportTypeMeta(r.type);
+            const waUrl = buildWhatsAppUrl(a, r);
+            return `
+              <div class="report-card ${meta.cls}">
+                <div class="report-top">
+                  <span class="report-type">${meta.label}</span>
+                  <span class="report-date">${r.date}</span>
+                </div>
+                <div class="report-body"><strong>الأعمال المنفذة:</strong> ${r.work}</div>
+                ${r.parts ? `<div class="report-body"><strong>قطع الغيار:</strong> ${r.parts}</div>` : ""}
+                ${r.mech ? `<div class="report-body" style="color:#b44c0b;"><strong>توصية ميكانيكية:</strong> ${r.mech}</div>` : ""}
+                <div class="report-meta-row">
+                  <div>
+                    <span class="badge ${statusClass(r.status)}">${r.status}</span>
+                    ${r.tech ? `<span style="margin-right:6px;">بواسطة: <strong>${r.tech}</strong></span>` : ""}
+                    ${r.duration ? `<span style="margin-right:6px;">(${r.duration} د)</span>` : ""}
+                  </div>
+                  <a class="btn btn-wa btn-sm no-print" href="${waUrl}" target="_blank" rel="noopener">إرسال واتساب</a>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p style="font-size:13px;color:var(--muted);text-align:center;padding:16px 0;">لا توجد تقارير مسجّلة لهذه المعدة حتى الآن.</p>`;
+
+      document.getElementById("view-detail").innerHTML = `
+        <div class="action-bar no-print">
+          <button class="btn btn-ghost btn-sm" onclick="showDirectory()">← جميع المعدات</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">طباعة التقرير</button>
+        </div>
+
+        <div class="machine-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="code-tag">${fullCode}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge tier-${a.tier}">${tierText}</span>
+              <span class="badge ${statusClass(rec.status)}">${rec.status}</span>
+            </div>
+          </div>
+          <h1>${a.name}</h1>
+          ${a.note ? `<div style="font-size:12px;color:#fde68a;">${a.note}</div>` : ""}
+          <div class="info-grid">
+            <div class="info-cell"><span>الصيانة الأسبوعية</span><strong>كل ${a.day}</strong></div>
+            <div class="info-cell"><span>الصيانة الشهرية</span><strong>أول كل شهر</strong></div>
+            <div class="info-cell"><span>الصيانة النصف سنوية</span><strong>يناير / يوليو</strong></div>
+            <div class="info-cell"><span>آخر تقرير</span><strong>${rec.lastDate}</strong></div>
+          </div>
+        </div>
+
+        <!-- Maintenance Schedules -->
+        <div class="card">
+          <div class="card-title">
+            <span>مواعيد وقوائم الصيانة للمعدة</span>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">كهرباء وتحكم فقط</span>
+          </div>
+
+          <div class="seg-tabs no-print">
+            <button class="seg-btn ${activePlanTab === 'weekly' ? 'active' : ''}" onclick="switchPlanTab('weekly')">وقائية أسبوعية</button>
+            <button class="seg-btn ${activePlanTab === 'monthly' ? 'active' : ''}" onclick="switchPlanTab('monthly')">صيانة شهرية</button>
+            <button class="seg-btn ${activePlanTab === 'semi' ? 'active' : ''}" onclick="switchPlanTab('semi')">نصف سنوية</button>
+          </div>
+
+          <div class="schedule-summary">
+            <div><strong>${plan.title}</strong> — ${plan.cycle}</div>
+            <div>الموعد القادم: <strong>${nextDue}</strong></div>
+          </div>
+
+          ${plan.items.map(item => `
+            <div class="check-row">
+              <label class="check-label">
+                <input type="checkbox" ${planChecks[item.key] ? "checked" : ""} onchange="toggleCheck('${a.id}','${activePlanTab}','${item.key}',this.checked)">
+                <span>${item.label}</span>
+              </label>
+            </div>
+          `).join("")}
+        </div>
+
+        <!-- Post-Maintenance / Fault Repair Report Form -->
+        <div class="card no-print">
+          <div class="card-title">
+            <span>تقرير بعد الصيانة أو إصلاح العطل</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">نوع الزيارة / التقرير</label>
+              <select id="rep-type" class="form-select">
+                <option value="weekly">صيانة وقائية أسبوعية</option>
+                <option value="monthly">صيانة كهربائية شهرية</option>
+                <option value="semi">صيانة نصف سنوية</option>
+                <option value="em">إصلاح عطل طارئ</option>
+                <option value="mech">توصية ميكانيكية فقط</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">الحالة بعد الصيانة</label>
+              <select id="rep-status" class="form-select">
+                <option value="سليم 100%" ${rec.status === "سليم 100%" ? "selected" : ""}>سليم 100%</option>
+                <option value="تحت المراقبة" ${rec.status === "تحت المراقبة" ? "selected" : ""}>تحت المراقبة</option>
+                <option value="مطلوب قطعة غيار" ${rec.status === "مطلوب قطعة غيار" ? "selected" : ""}>مطلوب قطعة غيار</option>
+                <option value="عطل كهربائي" ${rec.status === "عطل كهربائي" ? "selected" : ""}>عطل كهربائي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">اسم المهندس / الفني</label>
+              <input id="rep-tech" type="text" class="form-input" placeholder="مثال: م. هاني">
+            </div>
+            <div class="form-group">
+              <label class="form-label">مدة العمل / التوقف (بالدقائق)</label>
+              <input id="rep-duration" type="number" class="form-input" placeholder="مثال: 45">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">الأعمال المنفذة ووصف التقرير *</label>
+              <textarea id="rep-work" class="form-textarea" placeholder="اكتب ما تم فحصه أو تربيطه أو إصلاحه بالكامل..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">قطع الغيار المستخدمة / المطلوبة (اختياري)</label>
+              <input id="rep-parts" type="text" class="form-input" placeholder="مثال: كونتاكتور 40A / لا يوجد">
+            </div>
+            <div class="form-group">
+              <label class="form-label">توصيات ميكانيكية إن وجدت (اختياري)</label>
+              <input id="rep-mech" type="text" class="form-input" placeholder="مثال: صوت رولمان بلي طلمبة">
+            </div>
+            <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button class="btn btn-primary" style="flex:1;" onclick="submitReport('${a.id}')">حفظ التقرير في سجل المعدة</button>
+              <button class="btn btn-wa" onclick="saveAndSendWA('${a.id}')">حفظ + إرسال واتساب</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maintenance Reports Log -->
+        <div class="card">
+          <div class="card-title">
+            <span>سجل تقارير الصيانة والأعطال</span>
+            <span class="badge day-tag">${rec.reports.length} تقرير</span>
+          </div>
+          ${reportsHtml}
+        </div>
+      `;
+    }
+
+    function toggleCheck(id, planKey, itemKey, val) {
+      const rec = getRec(id);
+      if (!rec.checks[planKey]) rec.checks[planKey] = {};
+      rec.checks[planKey][itemKey] = val;
+      saveState();
+      toast(val ? "تم تسجيل البند" : "تم إلغاء تحديد البند");
+    }
+
+    function createReportObject(id) {
+      const work = (document.getElementById("rep-work").value || "").trim();
+      if (!work) {
+        toast("اكتب وصف الأعمال المنفذة أولًا");
+        return null;
+      }
+      const type = document.getElementById("rep-type").value;
+      const status = document.getElementById("rep-status").value;
+      const tech = (document.getElementById("rep-tech").value || "").trim();
+      const duration = (document.getElementById("rep-duration").value || "").trim();
+      const parts = (document.getElementById("rep-parts").value || "").trim();
+      const mech = (document.getElementById("rep-mech").value || "").trim();
+      const date = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric" });
+
+      const rec = getRec(id);
+      const rep = { type, status, tech, duration, work, parts, mech, date };
+      rec.status = status;
+      rec.lastDate = date;
+      rec.reports.unshift(rep);
+      saveState();
+      return rep;
+    }
+
+    function submitReport(id) {
+      const rep = createReportObject(id);
+      if (!rep) return;
+      toast("تم حفظ التقرير في سجل المعدة");
+      renderDetail(id);
+    }
+
+    function saveAndSendWA(id) {
+      const rep = createReportObject(id);
+      if (!rep) return;
+      const a = ASSETS.find(x => x.id === id);
+      const url = buildWhatsAppUrl(a, rep);
+      renderDetail(id);
+      toast("تم الحفظ — جاري فتح واتساب");
+      window.open(url, "_blank", "noopener");
+    }
+
+    // URL Routing (?id=CH-MAIN-01)
+    const params = new URLSearchParams(window.location.search);
+    const directId = params.get("id");
+    if (directId && ASSETS.some(a => a.id.toUpperCase() === directId.toUpperCase())) {
+      openMachine(ASSETS.find(a => a.id.toUpperCase() === directId.toUpperCase()).id);
+    } else {
+      renderList();
+    }
+  </script>
+</body>
+</html>
